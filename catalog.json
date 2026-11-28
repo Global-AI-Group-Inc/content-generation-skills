@@ -1,6 +1,6 @@
 {
   "schema": "visual-guides-catalog-1",
-  "snapshot": "0.7.47",
+  "snapshot": "0.7.48",
   "repo": "https://github.com/Global-AI-Group-Inc/content-generation-skills",
   "tools": {},
   "skills": [
@@ -476,7 +476,7 @@
         },
         "film-studio": {
           "file": "references/film-studio.md",
-          "bytes": 14883,
+          "bytes": 15054,
           "title": "AI Film Studio projects"
         },
         "guides": {
@@ -736,7 +736,7 @@
         },
         "models/mira-cinematic": {
           "file": "references/models/mira-cinematic.md",
-          "bytes": 10727,
+          "bytes": 12192,
           "title": "Mira Cinematic (Mira) (mira-cinematic)"
         },
         "models/omni": {
