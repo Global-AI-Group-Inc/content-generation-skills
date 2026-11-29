@@ -11,8 +11,10 @@
   never changes: face, hair, build, age, marks. Clothes, and the medium of a photoreal person, may
   change; say so in the prompt when they should. A user with none can build one right here:
   `create_blogger_draft` from traits or words, then `save_blogger` (ai-blogger.md); the AI Bloggers
-  section of the Mira app does the same. The character sheet (the 2×3 collage) is attached by the
-  platform itself; never pass it as a reference URL, a grid in the input turns into a split frame.
+  section of the Mira app does the same. The character sheet (the 2×3 collage) is a showcase only: the
+  platform sends the separate canonical angles each video model is tuned for (a face close-up, a
+  portrait, full body, three-quarter, profile). Never pass the sheet as a reference URL, a grid in
+  the input turns into a split frame.
 - **location** (`studioId`): a place. The platform injects its reference and a scene passport
   (SCENE LOCK). Keep its signage and lettering in frame; they are the user's own, not third-party
   brands.
