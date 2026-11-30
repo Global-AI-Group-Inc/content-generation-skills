@@ -59,8 +59,8 @@ put every word in double quotes with its place and look, and write prose rather 
 only model with the panoramic ratios 21:9, 4:1 and 8:1 (wide banners, site headers, strips) and
 1:4 and 1:8 (tall scrolls, skyscraper banners); describe a panorama along its long side - what
 sits left, centre and right - so it reads as one continuous scene. Holds every ratio exactly.
-Takes up to four reference photos. For the hardest multi-person blends and maximum polish,
-nano-banana-pro is still the pick.
+Takes up to fourteen reference photos (ten objects and four people). For the hardest multi-person
+blends and maximum polish, nano-banana-pro is still the pick.
 
 ## seedream-4
 
@@ -117,6 +117,14 @@ long Cyrillic copy take gpt-image-2.6-flare.
 
 The fastest. Quick drafts, mood exploration, variations the user will iterate on. Its in-image
 text is the weakest of the lineup; never pick it for copy. Returns 2:3 for tall ratios.
+
+## How many reference photos
+
+GPT Image 2, 2.5 and 2.6 take up to 16; Nano Banana Pro and 2.1 up to 14; Seedream 4 and 4K up to 14;
+Seedream 5 Pro and 5.5 up to 10; Muse Image up to 10; FLUX.2 Pro up to 8; Ideogram 4.5 up to 5 (the
+first one is the canvas it edits). An attached AI Blogger, location, product or film cast takes its
+slots first, so fewer of the user's own photos fit; anything past the cap is dropped from the end.
+More references is not better by itself: name in the prompt what to take from each one.
 
 ## The rule that outranks the rest
 
