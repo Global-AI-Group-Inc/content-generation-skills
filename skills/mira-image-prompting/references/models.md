@@ -118,6 +118,15 @@ long Cyrillic copy take gpt-image-2.6-flare.
 The fastest. Quick drafts, mood exploration, variations the user will iterate on. Its in-image
 text is the weakest of the lineup; never pick it for copy. Returns 2:3 for tall ratios.
 
+## Resolution
+
+GPT Image 1K (default) / 2K / 4K, priced as a multiple of the quality level; Nano Banana Pro 2K / 4K;
+Nano Banana 2.1 1K / 2K / 4K; Seedream 4 2K / 4K at no extra cost; Seedream 5.5 2K / 1.5K / 1K at one
+price. FLUX.2 Pro 1K (default) or 2K - up to 4 MP in the exact ratio, five credits instead of three.
+Seedream 5 Pro and Ideogram 4.5 render 2K by default and offer 1K at the same price; neither goes
+higher. Muse Image has no resolution choice. Pick the larger tier only when the image will be printed
+or shown big: it does not make a mid shot more detailed by itself (optics.md).
+
 ## How many reference photos
 
 GPT Image 2, 2.5 and 2.6 take up to 16; Nano Banana Pro and 2.1 up to 14; Seedream 4 and 4K up to 14;

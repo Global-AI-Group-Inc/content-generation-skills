@@ -1,6 +1,6 @@
 {
   "schema": "visual-guides-catalog-1",
-  "snapshot": "0.7.50",
+  "snapshot": "0.7.51",
   "repo": "https://github.com/Global-AI-Group-Inc/content-generation-skills",
   "tools": {},
   "skills": [
@@ -562,7 +562,7 @@
         },
         "models": {
           "file": "references/models.md",
-          "bytes": 7709,
+          "bytes": 8309,
           "title": "Image models on Mira"
         },
         "optics": {
