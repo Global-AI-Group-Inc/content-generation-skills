@@ -124,7 +124,8 @@ GPT Image 1K (default) / 2K / 4K, priced as a multiple of the quality level; Nan
 Nano Banana 2.1 1K / 2K / 4K; Seedream 4 2K / 4K at no extra cost; Seedream 5.5 2K / 1.5K / 1K at one
 price. FLUX.2 Pro 1K (default) or 2K - up to 4 MP in the exact ratio, five credits instead of three.
 Seedream 5 Pro and Ideogram 4.5 render 2K by default and offer 1K at the same price; neither goes
-higher. Muse Image has no resolution choice. Pick the larger tier only when the image will be printed
+higher. Ideogram 4.5 also has its own quality level: high (default, 6 credits), medium (4) or
+low (2) - low is enough for a layout draft, keep high for the final poster. Muse Image has no resolution choice. Pick the larger tier only when the image will be printed
 or shown big: it does not make a mid shot more detailed by itself (optics.md).
 
 ## How many reference photos
