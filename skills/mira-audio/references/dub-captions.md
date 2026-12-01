@@ -1,5 +1,9 @@
 # Dubbing, captions and transcripts
 
+An AI Film Studio cut is different: its subtitles, dubbing and one-voice fixes live on the cut itself
+with `film_edit_translate` and `film_edit_speech` - see `film-studio.md` in `mira-generate`. The tools
+below work on single clips.
+
 ## Dub a clip: translate_video
 
 The speech of a clip is transcribed, translated and spoken again in the target language by

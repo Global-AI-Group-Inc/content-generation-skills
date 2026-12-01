@@ -182,6 +182,39 @@ and switch the bridge on (miralabs.art/adobe, miralabs.art/blender); do not retr
 Generations started from the panel or the add-on go into the project only when the user switched it on
 there; renders and blockout recordings are free.
 
+## Language versions of a cut
+
+A cut can carry several languages. `film_edit_get` shows them: `language` is the language spoken in the
+original, `activeLanguage` the version that plays and exports (null is the original), a text track with a
+`language` holds that version's subtitles and an audio track with role `dub` its dubbed speech
+(`stale: true` means the speech was re-cut after dubbing and the dub has to be made again).
+
+- **Subtitles in other languages.** `film_edit_translate` with 1-5 language codes copies the original's
+  subtitles into each language with the same timing and look. Free, a few seconds per language. The cut
+  needs subtitles first: if it has none, `film_edit_speech` with operation `transcribe` turns everything
+  said in it into the original's subtitles (paid, a little).
+- **Dubbing.** `film_edit_speech` with operation `dub` and the languages re-voices the cut's speech in
+  each language keeping the voices; music and effects stay. Each language lands as its own dub track and
+  plays only in that language's version. Cuts up to 180 s.
+- **One voice across takes.** When a character sounds different from take to take, `film_edit_speech`
+  with operation `voice`, the clipIds of those clips and one `voiceId` from `list_voices` re-voices them;
+  words, pauses and intonation stay. Generated clips only, up to 24. `removeNoise` cleans noise and music
+  off the speech first, and the clips lose their ambience with it.
+- **Price first.** `film_edit_speech` spends credits (dub and voice from the workspace balance,
+  transcription from the user's own). Call it with `dryRun=true` (the default), tell the user the price,
+  and only after their yes call it again with `dryRun=false`. It runs for a few minutes and lands on the
+  cut by itself; `speechJob` in `film_edit_get` shows it. One speech job per cut at a time.
+- **Which version plays.** `film_edit_update` with `activeLanguage` (a code, or `original`) switches the
+  version the team sees, `film_edit_render` exports and `film_edit_export` packs (the package carries an
+  SRT per language).
+- **How subtitles look.** `film_edit_update` with `subtitleStyle`, a JSON patch over the current look:
+  `font` (classic, inter, montserrat, condensed, serif), `size` (% of the frame's short side, default
+  5.8), `bold`, `uppercase`, `color` and `outlineColor` (#RRGGBB), `outline`, `shadow`, `background`
+  (`none` or `box` with `backgroundColor` and `backgroundOpacity`), `position` (top, middle, bottom),
+  `margin`, `align`, `width`. A single line moves with `position` on its clip in the timeline. Vertical
+  reels usually want subtitles a little above the bottom (`margin` 14-18) so the platform's buttons do
+  not cover them.
+
 ## Money and refusals
 
 Tell the user the price as usual, and say once that it comes from the workspace balance. The

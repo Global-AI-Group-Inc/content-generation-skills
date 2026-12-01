@@ -1,6 +1,6 @@
 {
   "schema": "visual-guides-catalog-1",
-  "snapshot": "0.7.52",
+  "snapshot": "0.7.53",
   "repo": "https://github.com/Global-AI-Group-Inc/content-generation-skills",
   "tools": {},
   "skills": [
@@ -307,7 +307,7 @@
         },
         "dub-captions": {
           "file": "references/dub-captions.md",
-          "bytes": 5915,
+          "bytes": 6149,
           "title": "Dubbing, captions and transcripts"
         },
         "mix": {
@@ -476,7 +476,7 @@
         },
         "film-studio": {
           "file": "references/film-studio.md",
-          "bytes": 15054,
+          "bytes": 17768,
           "title": "AI Film Studio projects"
         },
         "guides": {
