@@ -47,6 +47,9 @@ transcripts arrive as files in `files[]`, each with a `role`.
 
 One file per job. Do not load all seven for one track.
 
+For an AI Film Studio project, pass `filmProjectId` to `generate_audio`: the track lands in the
+project's bin for the team's cut and is paid from the workspace owner's balance (editor role).
+
 ## Sources
 
 An operation on existing media takes exactly one of two ids: `sourceGenerationId` for anything

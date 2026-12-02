@@ -16,7 +16,7 @@
     },
     "skills/mira-audio/SKILL.md": {
       "with": "chatgpt/overrides/skills/mira-audio/SKILL.md",
-      "sha256": "520eadf937ffae1bb257004010e1f85f27074b3cedc71568e9d5bd7167bcb9bb"
+      "sha256": "09fda7c09ee44e61121614184b30e9b021bc7aa42ee98db6cf985b405cf7a531"
     },
     "skills/mira-audio/references/voices.md": {
       "with": "chatgpt/overrides/skills/mira-audio/references/voices.md",
@@ -282,6 +282,11 @@
     {
       "file": "skills/mira-audio/references/dub-captions.md",
       "find": "An AI Film Studio cut is different: its subtitles, dubbing and one-voice fixes live on the cut itself\nwith `film_edit_translate` and `film_edit_speech` - see `film-studio.md` in `mira-generate`. The tools\nbelow work on single clips.\n\n",
+      "replace": ""
+    },
+    {
+      "file": "skills/mira-generate/references/film-studio.md",
+      "find": "**References from outside the project.** `refAssetIds` take only this project's assets, so a picture\nmade elsewhere goes into the bin first. The user's own earlier generation goes in with\n`film_add_generation`; when it holds several pictures and the user means one, pass that picture's\n`variant` (0-based) so the rest stay out. A take, frame or sound from another of the user's projects\ngoes in with `film_copy_assets`: the source from `film_list_projects`, its `assetIds` from\n`film_list_assets`. Both are free, copy no files and return the new `assetId`s for `refAssetIds`.\n\n",
       "replace": ""
     }
   ],

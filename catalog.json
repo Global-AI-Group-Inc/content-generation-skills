@@ -1,6 +1,6 @@
 {
   "schema": "visual-guides-catalog-1",
-  "snapshot": "0.7.53",
+  "snapshot": "0.7.54",
   "repo": "https://github.com/Global-AI-Group-Inc/content-generation-skills",
   "tools": {},
   "skills": [
@@ -297,7 +297,7 @@
       "attribution": "",
       "summary": "Voice, music and sound on Mira AI through its MCP server: text to speech with emotion tags in 70+ languages, multi-voice dialogue, music timed to the cut, a soundtrack the model writes by watching the clip, sound effects, voiceover and capt",
       "entry": "SKILL.md",
-      "entryBytes": 8728,
+      "entryBytes": 8920,
       "hasNotice": false,
       "sections": {
         "dialogue": {
@@ -476,7 +476,7 @@
         },
         "film-studio": {
           "file": "references/film-studio.md",
-          "bytes": 17768,
+          "bytes": 18409,
           "title": "AI Film Studio projects"
         },
         "guides": {
