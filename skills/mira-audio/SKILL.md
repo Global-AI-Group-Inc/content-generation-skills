@@ -5,7 +5,8 @@ description: >-
   70+ languages, multi-voice dialogue, music timed to the cut, a soundtrack the model writes by
   watching the clip, sound effects, voiceover and captions on a finished clip, dubbing, clean
   audio, stems and voice design. Use it for "voiceover", "narration", "text to speech", "TTS",
-  "dialogue", "podcast", "music", "soundtrack", "jingle", "beat", "sound effect", "SFX",
+  "dialogue", "podcast", "music", "soundtrack", "jingle", "beat", "sound effect", "SFX", "audio scene",
+  "radio ad", "audio drama",
   "dubbing", "translate video", "captions", "subtitles", "clean audio", "noise removal",
   "stems", "voice design", "озвучка", "музыка к видео", "субтитры", "перевести видео", "звук".
   NOT for the picture itself (mira-generate) or for laying sound on a timeline in the user's
@@ -17,8 +18,9 @@ metadata:
 
 # Mira audio
 
-Every sound on Mira comes from ElevenLabs models behind the same MCP server that makes the
-pictures: Eleven v4 and v4 Turbo for speech, text-to-dialogue, Music v2.5, the sound-effects model,
+Sound on Mira comes from the same MCP server that makes the pictures: Seed Audio 1.5 by ByteDance
+for whole audio scenes (lines, music and effects in one pass), and ElevenLabs models for the rest:
+Eleven v4 and v4 Turbo for speech, text-to-dialogue, Music v2.5, the sound-effects model,
 the voice changer and the voice isolator, dubbing, and Scribe v2 for transcripts. A tool that
 makes something returns a generation id at once and `wait_for_generation` brings the result: a
 track is an mp3 in `urls[0]`, an operation on a clip is a new clip, and stems, captions and
@@ -32,6 +34,7 @@ transcripts arrive as files in `files[]`, each with a `role`.
 | two or more people talking: a podcast, a sketch, an interview | `generate_audio` kind `dialogue` | [dialogue.md](references/dialogue.md) |
 | music with a structure, lyrics or hits on given seconds | `plan_music` → `generate_audio` kind `music` | [music.md](references/music.md) |
 | a sound effect or an ambience bed | `generate_audio` kind `sfx` | [sfx.md](references/sfx.md) |
+| voices, music and effects together in one track: a radio ad, an audio drama | `generate_audio` kind `scene` | [scene.md](references/scene.md) |
 | the sounds of what happens on screen, for a silent clip | `add_sound_effects` | [sfx.md](references/sfx.md) |
 | music for a clip that already exists | `add_soundtrack` | [mix.md](references/mix.md) |
 | a voice over a finished clip, captions optional | `voiceover_video` | [mix.md](references/mix.md) |
@@ -45,7 +48,7 @@ transcripts arrive as files in `files[]`, each with a `role`.
 | a voice that does not exist yet | `design_voice` → `save_voice` | [voices.md](references/voices.md) |
 | the user's AI Blogger saying a script, or its voice changed | `blogger_speak`, `set_blogger_voice` (mira-generate) | [voices.md](references/voices.md) |
 
-One file per job. Do not load all seven for one track.
+One file per job. Do not load all eight for one track.
 
 For an AI Film Studio project, pass `filmProjectId` to `generate_audio`: the track lands in the
 project's bin for the team's cut and is paid from the workspace owner's balance (editor role).
@@ -76,11 +79,12 @@ A longer source is refused (`source_too_long`) before a credit is spent: trim it
 Everything that makes or changes sound spends credits; `list_voices`, `plan_music`,
 `save_voice` and `delete_voice` do not. Never quote a price from memory: rates change and
 `estimate_cost` is the only source. Speech and dialogue bill by characters, music, soundtracks
-and stems by length, the operations on a clip by the source's seconds or minutes.
+and stems by length, a scene by the length of the finished track (reserved from the text), the operations on a clip by the source's seconds or minutes.
 
 ```
 estimate_cost {"kind": "audio", "model": "speech", "chars": 740}
 estimate_cost {"kind": "audio", "model": "music", "durationSeconds": 60}
+estimate_cost {"kind": "audio", "model": "scene", "chars": 600}
 estimate_cost {"kind": "soundtrack", "sourceSeconds": 15}
 estimate_cost {"kind": "stems", "model": "6", "sourceSeconds": 180}
 ```

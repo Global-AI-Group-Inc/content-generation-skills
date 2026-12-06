@@ -16,7 +16,7 @@
     },
     "skills/mira-audio/SKILL.md": {
       "with": "chatgpt/overrides/skills/mira-audio/SKILL.md",
-      "sha256": "09fda7c09ee44e61121614184b30e9b021bc7aa42ee98db6cf985b405cf7a531"
+      "sha256": "a136098e9eb2c4aa655857cae947231a7b59264aeb1c20eef0286075c4842b87"
     },
     "skills/mira-audio/references/voices.md": {
       "with": "chatgpt/overrides/skills/mira-audio/references/voices.md",
@@ -288,6 +288,11 @@
       "file": "skills/mira-generate/references/film-studio.md",
       "find": "**References from outside the project.** `refAssetIds` take only this project's assets, so a picture\nmade elsewhere goes into the bin first. The user's own earlier generation goes in with\n`film_add_generation`; when it holds several pictures and the user means one, pass that picture's\n`variant` (0-based) so the rest stay out. A take, frame or sound from another of the user's projects\ngoes in with `film_copy_assets`: the source from `film_list_projects`, its `assetIds` from\n`film_list_assets`. Both are free, copy no files and return the new `assetId`s for `refAssetIds`.\n\n",
       "replace": ""
+    },
+    {
+      "file": "skills/mira-audio/references/scene.md",
+      "find": "The result is an mp3 in `urls[0]`. Like any track it can go to `lipsync_video` as\n`audioGenerationId`, or later become a voice for the next scene.",
+      "replace": "The result is an mp3 in `urls[0]`. It can later become a voice for the next scene."
     }
   ],
   "stripCyrillicTriggers": true
