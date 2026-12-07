@@ -27,7 +27,9 @@ the platform already did.
 
 ## Reference URLs
 
-`referenceImageUrls` takes up to eight public HTTPS URLs. One image on a video call turns it
+`referenceImageUrls` takes up to eight public HTTPS URLs on most models; `happywan` and
+`happywan-prime` take up to fifty, beside ten clips and ten audio tracks - seventy references in
+one call (`list_models` `max_images`). One image on a video call turns it
 into image-to-video with that frame as the start. Several images are merged into one start frame
 on most models; `seedance-2-5` takes them natively and is the only family where an attached
 AI Blogger or photo of a person reaches the model as an identity rather than a rebuilt frame.
@@ -56,15 +58,17 @@ content cannot be mixed with reference media content"*, and the platform refuses
 a single credit is spent rather than letting you pay for a request the provider will reject. Make
 two calls when you need both: one to build the frame, one to animate it.
 
-A target end frame is accepted by `seedance-2-5`, `kling`, `minimax`, `omni` and the whole Veo
-family; `list_models` reports `supports_last_frame` per model, and everything else refuses with
-`end_frame_not_supported`. On most of them `endImageUrl` needs `startImageUrl` alongside it - a
-clip cannot land on a frame without starting from one. `minimax` is the exception: it takes an
-end frame ALONE, and the clip then starts wherever the model likes and simply has to land there.
+A target end frame is accepted by `seedance-2-5`, `kling`, `minimax`, `omni`, `happywan`,
+`happywan-prime` and the whole Veo family; `list_models` reports `supports_last_frame` per model,
+and everything else refuses with `end_frame_not_supported`. On most of them `endImageUrl` needs
+`startImageUrl` alongside it - a clip cannot land on a frame without starting from one. `minimax`,
+`happywan` and `happywan-prime` are the exceptions: they take an end frame ALONE, and the clip then
+starts wherever the model likes and simply has to land there.
 `list_models` flags that as `supports_last_frame_only`.
 
 Each family carries the anchors differently, which matters only when something goes wrong:
-`seedance-2-5` and `wan3` send them as separate content roles, Veo as a `lastFrame` field, and
+`seedance-2-5` and `wan3` send them as separate content roles, `happywan` as first- and last-frame
+fields, Veo as a `lastFrame` field, and
 `omni` as plain words inside the prompt ("start exactly on photo 1 and land exactly on the last
 photo") - Omni 1.2 deprecated its control tags. On `omni` a first-and-last-frame clip runs 3-10 s.
 
@@ -78,14 +82,15 @@ shot reconciling two different rooms.
 `referenceVideoUrls` on `generate_video` takes public HTTPS clips (mp4/mov, up to
 200 MB each). The model borrows their motion, camera work, pacing or grade - never the people,
 the place or the product in them. Only `seedance-2-5`, `seedance`, `minimax`, `wan3`, `wan3-prime`, `wan`,
-`kling` (one clip, 3-10 s, Kling 3.0 Omni: `@video_1`, native audio off) accept clips; `omni`
-does NOT - its video port is closed on our key;
+`happywan`, `happywan-prime`, `kling` (one clip, 3-10 s, Kling 3.0 Omni: `@video_1`, native audio
+off) accept clips; `omni` does NOT - its video port is closed on our key;
 every other model refuses with `video_not_supported`. How many and how long differs per model -
-`seedance-2-5` takes ten of up to 30 s, `wan3` five of 15 s, `kling` one of 3-10 s - so read
+`seedance-2-5` takes ten of up to 30 s, `wan3` five of 15 s, `happywan` ten of 2-45 s with 45 s in
+all, `kling` one of 3-10 s - so read
 `max_videos`, `video_ref_max_seconds`, `video_ref_min_seconds` and
 `video_ref_max_seconds` from `list_models` instead of assuming three. Bind each clip in the prompt the way the model's file says: `@Video1`
-on Seedance, `Video 1` on Wan, `reference video 1` on MiniMax, `<VIDEO_REF_0>` on Omni - an
-unbound clip is ignored. A clip this account generated earlier (`list_generations`) is a valid
+on Seedance, `Video 1` on Wan and HappyWan, `reference video 1` on MiniMax, `<VIDEO_REF_0>` on
+Omni - an unbound clip is ignored. A clip this account generated earlier (`list_generations`) is a valid
 URL, which makes "do it again with this motion" a one-call job.
 
 Seedance (ModelArk) screens reference clips the way it screens photos: a clip that shows a
@@ -100,8 +105,9 @@ video never do the same job.
 
 `imageRole` on `generate_video` says what a SINGLE photo is for: `reference` - it shows the hero, the
 place or the product and the model builds its own first frame (`seedance-2-5`, `seedance`, `veo*`,
-`minimax`, `wan*`, `omni`, `kling`); `start_frame` - the photo is the literal opening frame the clip grows
-out of; `auto` (default) - a reference on every model that has the mode, a start frame on `runway`,
+`minimax`, `wan*`, `happywan*`, `omni`, `kling`); `start_frame` - the photo is the literal opening
+frame the clip grows out of; `auto` (default) - a reference on every model that has the mode, a
+start frame on `runway`,
 `happyhorse`, `grok`. So when the user wants THIS photo animated (a product shot coming alive, a
 live cover), pass `start_frame` explicitly. Two or
 more photos are always references. Say which one you mean: a product shot you want animated is a start
@@ -116,18 +122,21 @@ mood - never the motion or the camera. When the character is the user's AI Blogg
 ## Audio references
 
 `referenceAudioUrls` on `generate_video` takes tracks (mp3/wav) the model borrows a voice, timbre
-or rhythm from. `seedance-2-5` takes up to ten and `wan3`/`wan3-prime` up to five; `list_models`
+or rhythm from. `seedance-2-5` takes up to ten, `happywan`/`happywan-prime` up to ten of 2-45 s with
+45 s in all, and `wan3`/`wan3-prime` up to five; `list_models`
 reports `max_audios` per model, and everything else refuses. The provider needs at least
 one photo or clip attached alongside - audio on its own is refused
-(`audio_requires_visual_reference`). Bind each in the prompt as `@Audio1`, the same way clips are
-bound: an unbound track is ignored.
+(`audio_requires_visual_reference`). Bind each in the prompt as `@Audio1` (`Audio 1` on HappyWan,
+which numbers photos, clips and tracks separately: `Image 3`, `Video 2`, `Audio 1`), the same way
+clips are bound: an unbound track is ignored.
 
 ## References beside a continuation
 
 `extend_video` takes `referenceImageUrls`, `referenceVideoUrls` and `referenceAudioUrls` too, on
 the models that accept references beside a continuation. `seedance-2-5` takes photos, clips and
-audio; `omni` takes PHOTOS beside its continuation (a photo attached to an extend turn really is
-used - a car photo put the car in the continuation) but no clips; Veo continues from the footage
+audio; `happywan` takes up to fifty photos, nine clips and ten tracks; `omni` takes PHOTOS beside
+its continuation (a photo attached to an extend turn really is used - a car photo put the car in
+the continuation) but no clips; Veo continues from the footage
 alone and refuses references rather than dropping them silently.
 
 The numbering shifts by one: the source clip itself is `@Video1`, so your clips start at
@@ -137,12 +146,24 @@ references rather than sending more of them.
 
 ## Continuing backward
 
-`extend_video` with `direction="backward"` (`seedance-2-5` only) writes a prequel: the new segment
-is stitched IN FRONT of the clip. The source is still `@Video1`, but now it is where the new shot
+`extend_video` with `direction="backward"` (`seedance-2-5`, `happywan`, `happywan-prime`) writes a
+prequel: the new segment is stitched IN FRONT of the clip. The source is still `@Video1`, but now
+it is where the new shot
 must end, not where it starts. Write the moments before the clip opens and land on its first frame:
 the same subjects, poses and framing at the instant the clip begins. Do not describe what the clip
 itself shows. The price and the steps are the same as forward; `list_models` reports
 `extend_directions` per model, and a forward-only model refuses rather than extending the wrong way.
+
+## Continuing at both ends
+
+`direction="both"` (`happywan`, `happywan-prime`) adds a lead-in AND a continuation in one render:
+`durationSeconds` is how many seconds to add, split between the two ends. Write the moments before
+the first frame, then the moments after the last one; the source in between is kept. Unlike the
+other directions it returns the WHOLE new clip, not a segment stitched to the source, so there is
+no seam and no stitching fee, and its new first and last frames are the ones to extend next. On
+HappyWan every direction adds 2 to 45 s and is paid as the seconds the model renders (for `both`,
+the whole clip) plus the source seconds it reads (up to 45), at the tier's rate; quote it with
+`estimate_cost`.
 
 ## Drafts and finals
 
@@ -161,9 +182,11 @@ first pays off only when there are several takes to choose from. `list_models` r
 Every model with more than one resolution takes the same `quality` parameter; the tier a model
 offers is in its row of [selection.md](../../mira-video-prompting/references/selection.md).
 `sd` is the tier below the standard one (720p on `kling`, `kling-turbo`, `kling-motion`, `minimax`,
-`wan3`, `wan3-prime`, `happyhorse`; 360p on `omni`) for cheap tries, `ld` is 480p on `wan3` and
-`wan3-prime`, `hd` is 1080p on `kling-4`, `seedance-2-5` and `omni`, `uhd` is 4K on `kling` and
-`omni`. Each tier has its own price - quote it with `estimate_cost` - and a tier the model lacks
+`wan3`, `wan3-prime`, `happyhorse`; 360p on `omni`) for cheap tries, `ld` is 480p on `wan3`,
+`wan3-prime`, `happywan` and `happywan-prime`, `hd` is 1080p on `kling-4`, `seedance-2-5`, `omni`,
+`happywan` and `happywan-prime` (720p is their base, 1080p costs twice as much), `uhd` is 4K on
+`kling` and `omni`. Each tier has its own price - quote it with `estimate_cost` - and a tier the
+model lacks
 is refused before any charge. `runway` renders at one resolution.
 
 ## Seeds

@@ -25,6 +25,7 @@ tools (`blogger_motion`, `blogger_speak`) are in ai-blogger.md.
 | `avatar_video` | the voice track: 2 to 300 s | `avatar` (model `pro` or `std`, `sourceSeconds` = the audio length) |
 | `swap_object` | 10 s (at least 3 s) | `swap` |
 | `draw_edit_video` | 4 to 30 s | `draw_edit` (model = resolution `480p`, `720p` or `1080p`) |
+| `edit_video` | 2 to 45 s | `ai_edit` (`sourceSeconds`, the engine and the resolution) |
 
 ## modify_video
 
@@ -109,6 +110,25 @@ the model (`moderation_blocked`, refunded).
 
 ```
 draw_edit_video {"sourceGenerationId": "<clip>", "frameSeconds": 2.4, "frameImageUrl": "<https frame with a red circle around the cup>", "prompt": "Replace the paper cup in the circled area with a glass of orange juice"}
+```
+
+## edit_video
+
+A prompt-driven edit of the whole clip on HappyWan (Wan 4.0): restyle it, add, remove or replace a
+person, an object, the place or the weather, and keep everything the prompt does not name. Nothing
+is marked on a frame - the prompt alone says what changes, so name the thing, where it is and what
+it becomes. The result has the source's length and aspect ratio; neither can be set. In the prompt
+the source is `Video 1`; `referenceImageUrls` (up to 50), `referenceVideoUrls` (up to 9 more clips)
+and `referenceAudioUrls` (up to 10) bring the new look, the new object or the new voice, cited as
+`Image 1`, `Video 2`, `Audio 1` - every type numbered on its own. `engine` is `happywan`
+(default) or `happywan-prime` (faster, about 1.4x the price); `resolution` `480p`, `720p` (default)
+or `1080p`; `generateAudio` false drops the sound. The price counts the source seconds AND the
+output seconds at the tier's rate, so a 45 s clip pays for 90; quote it first. References must be
+the user's own files (uploads or Mira generations). One marked area in an otherwise good take is
+Draw to Edit's job; a change of light, weather or time of day alone, up to 15 s, is `modify_video`.
+
+```
+edit_video {"sourceGenerationId": "<clip>", "prompt": "In Video 1, replace the red umbrella in the woman's right hand with the yellow umbrella from Image 1; keep her walk, the street and the rain as they are", "referenceImageUrls": ["<https photo of the yellow umbrella>"], "resolution": "720p"}
 ```
 
 ## lipsync_video

@@ -13,7 +13,7 @@ metadata:
     title: Explainer
     kind: video
     video_style: explainer
-    models: [omni, minimax, kling, wan3]
+    models: [omni, minimax, kling, wan3, happywan]
     order: 50
     icon: presentation
 ---
@@ -58,7 +58,8 @@ What the product does, in the order a person would do it, and what the finished 
 
 `omni` cuts steps on its own and renders on-screen interface text well. `minimax` when a
 voice explains while hands work, or when text on the product must stay legible. `kling` for
-convincing hands and physics. `wan3` for a 30 second walkthrough in one continuous take.
+convincing hands and physics. `wan3` for a 30 second walkthrough in one continuous take; `happywan`
+when it runs longer, up to 45 s in one take with its own sound.
 
 ## Checklist
 

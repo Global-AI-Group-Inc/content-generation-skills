@@ -8,11 +8,11 @@
   "override": {
     "skills/mira-generate/SKILL.md": {
       "with": "chatgpt/overrides/skills/mira-generate/SKILL.md",
-      "sha256": "4aacfb23a54abf4b2ee7d386c32b16ce6ae01286a663854815a7fddd09c14e1f"
+      "sha256": "4f47ecb5f00ea308f838fc18559d0c4a21885090d75ca91a813a83d639f944b3"
     },
     "skills/mira-generate/references/media-ops.md": {
       "with": "chatgpt/overrides/skills/mira-generate/references/media-ops.md",
-      "sha256": "9ebde7b8a58eef72c90b60362661c8bd332809a70f63917924b6707c3a1bb531"
+      "sha256": "3a8c0645d50692986ea22b27f28089f33c4a5b9298c85fac35b5bde9cfca3bb4"
     },
     "skills/mira-audio/SKILL.md": {
       "with": "chatgpt/overrides/skills/mira-audio/SKILL.md",
@@ -293,6 +293,11 @@
       "file": "skills/mira-audio/references/scene.md",
       "find": "The result is an mp3 in `urls[0]`. Like any track it can go to `lipsync_video` as\n`audioGenerationId`, or later become a voice for the next scene.",
       "replace": "The result is an mp3 in `urls[0]`. It can later become a voice for the next scene."
+    },
+    {
+      "file": "skills/mira-video-prompting/SKILL.md",
+      "find": "`omni`; to restyle, add, remove or replace something in a whole clip of 2-45 s with its length and ratio kept, `edit_video` (HappyWan, mira-generate) |",
+      "replace": "`omni` |"
     }
   ],
   "stripCyrillicTriggers": true

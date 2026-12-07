@@ -18,6 +18,8 @@ table it points at.
 | `happyhorse` | HappyHorse 1.1 | 5 / 10 / 15 | 1080p by default; 720p with quality=sd | up to 1 native | yes | 400 |
 | `wan3` | Wan 3.0 | 2-30s, any whole second | 1080p by default; 480p with quality=ld; 720p with quality=sd | up to 10 native | yes | 8000 |
 | `wan3-prime` | Wan 3.0 Prime | 2-30s, any whole second | 1080p by default; 480p with quality=ld; 720p with quality=sd | up to 10 native | yes | 8000 |
+| `happywan` | HappyWan | 2-45s, any whole second, or auto (the model picks the length) | 720p by default; 480p with quality=ld; 1080p with quality=hd | up to 50 native | yes | 10000 |
+| `happywan-prime` | HappyWan Prime | 2-45s, any whole second, or auto (the model picks the length) | 720p by default; 480p with quality=ld; 1080p with quality=hd | up to 50 native | yes | 10000 |
 
 ## What each model is for
 
@@ -32,6 +34,8 @@ table it points at.
 - **`happyhorse`** — dialogue-first with 7-language lip-sync; single-beat clips and exotic vertical ratios; briefs must stay tiny; ONE photo only - the nine-reference route exists but is not paid on our key
 - **`wan3`** — the long-take model: 30 seconds in ONE continuous generation, so a whole story keeps one look and one cast - no stitching; shot-numbered storyboard with timecodes, native audio, 10 photo refs; 2-30s; 1080p
 - **`wan3-prime`** — the accelerated Wan 3.0: the same long take (30 seconds in ONE generation, one look and one cast), the same shot-numbered storyboard, native audio and 10 photo refs, rendered several times faster; ~1.4x the price of wan3; 2-30s; 1080p
+- **`happywan`** — Alibaba Wan 4.0: the longest take in the line-up - 2-45s in ONE generation (or auto length), one look and one cast, shot-numbered storyboard; 720p by default with 480p and 1080p tiers; native audio, switchable; the heaviest referencing - up to 50 photo refs, 10 reference clips and 10 audio refs (a voice or a score to follow); first and last frames; extends forward, backward or at both ends; reach for it past 30s or when a whole cast or product set must appear in one clip
+- **`happywan-prime`** — the faster HappyWan: the same Wan 4.0 long take (2-45s or auto length, 50 photo / 10 clip / 10 audio refs, first and last frames, extend in any direction, switchable native audio), rendered faster at ~1.4x the price of happywan; 720p by default with 480p and 1080p tiers
 
 Withdrawn from the lineup (still in the registry for old jobs and pricing): `magi-2`, `capricornus-1`, `veo`, `veo-lite`, `veo-quality`, `seedance`, `wan`, `grok`. Do not pick them.
 

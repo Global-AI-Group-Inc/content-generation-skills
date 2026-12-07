@@ -1,6 +1,6 @@
 {
   "schema": "visual-guides-catalog-1",
-  "snapshot": "0.7.55",
+  "snapshot": "0.7.56",
   "repo": "https://github.com/Global-AI-Group-Inc/content-generation-skills",
   "tools": {},
   "skills": [
@@ -37,6 +37,7 @@
       "models": [
         "seedance-2-5",
         "kling",
+        "happywan",
         "gpt-image-2",
         "gpt-image-2.6-sunburst",
         "seedream-5-pro",
@@ -86,6 +87,7 @@
         "kling",
         "seedance-2-5",
         "runway",
+        "happywan",
         "gpt-image-2",
         "gpt-image-2.6-sunburst",
         "seedream-5-pro",
@@ -108,7 +110,8 @@
         "omni",
         "minimax",
         "kling",
-        "wan3"
+        "wan3",
+        "happywan"
       ],
       "order": 50,
       "icon": "presentation",
@@ -348,7 +351,7 @@
       "attribution": "",
       "summary": "Build and shoot scenes inside the user's own Blender through the Mira MCP: block out a set with primitives, place lights and a camera, import generated 3D assets, animate, then turn a viewport playblast into a finished clip with a video mod",
       "entry": "SKILL.md",
-      "entryBytes": 11321,
+      "entryBytes": 11434,
       "hasNotice": false,
       "sections": {
         "blockout": {
@@ -369,7 +372,7 @@
       "attribution": "",
       "summary": "Film-grade mood pieces on Mira AI: one strong image, motivated light, real optics, a grade",
       "entry": "SKILL.md",
-      "entryBytes": 4413,
+      "entryBytes": 4573,
       "hasNotice": false,
       "sections": {}
     },
@@ -456,7 +459,7 @@
       "attribution": "",
       "summary": "Clear demonstration clips on Mira AI: show how a product or service works in plain light and plain framing so the value is obvious without words",
       "entry": "SKILL.md",
-      "entryBytes": 3261,
+      "entryBytes": 3346,
       "hasNotice": false,
       "sections": {}
     },
@@ -466,7 +469,7 @@
       "attribution": "",
       "summary": "Generate images and video on Mira AI through its MCP server: connect, pick a model, attach the user's AI Blogger, location or product, write the prompt, pass a playbook skill, wait for the result, extend or upscale a clip",
       "entry": "SKILL.md",
-      "entryBytes": 20871,
+      "entryBytes": 21312,
       "hasNotice": false,
       "sections": {
         "ai-blogger": {
@@ -491,7 +494,7 @@
         },
         "locks-and-references": {
           "file": "references/locks-and-references.md",
-          "bytes": 12595,
+          "bytes": 14069,
           "title": "References, locks and failure handling"
         },
         "marketing-studio": {
@@ -501,7 +504,7 @@
         },
         "media-ops": {
           "file": "references/media-ops.md",
-          "bytes": 9492,
+          "bytes": 11076,
           "title": "Clip operations"
         },
         "miracle": {
@@ -609,7 +612,7 @@
       "attribution": "",
       "summary": "Product-as-hero visuals on Mira AI: studio packshots, lifestyle scenes with the product in use, hands holding it, marketplace cards",
       "entry": "SKILL.md",
-      "entryBytes": 5289,
+      "entryBytes": 5415,
       "hasNotice": false,
       "sections": {}
     },
@@ -694,9 +697,9 @@
       "source": "https://github.com/Global-AI-Group-Inc/content-generation-skills/tree/main/skills/mira-video-prompting",
       "license": "MIT",
       "attribution": "",
-      "summary": "Which of Mira's video models to pick (the live list is in references/selection.md) and how each one treats a prompt: Seedance 2.5, Runway Gen-4.5, Kling 4.0, Kling 3.0 (and Turbo), Gemini Omni Flash, MiniMax H3, HappyHorse, Wan 3.0",
+      "summary": "Which of Mira's video models to pick (the live list is in references/selection.md) and how each one treats a prompt: Seedance 2.5, Runway Gen-4.5, Kling 4.0, Kling 3.0 (and Turbo), Gemini Omni Flash, MiniMax H3, HappyHorse, Wan 3.0, HappyWa",
       "entry": "SKILL.md",
-      "entryBytes": 6073,
+      "entryBytes": 6642,
       "hasNotice": false,
       "sections": {
         "action": {
@@ -713,6 +716,16 @@
           "file": "references/models/happyhorse.md",
           "bytes": 5949,
           "title": "HappyHorse 1.1 (happyhorse)"
+        },
+        "models/happywan-prime": {
+          "file": "references/models/happywan-prime.md",
+          "bytes": 7741,
+          "title": "HappyWan Prime (happywan-prime)"
+        },
+        "models/happywan": {
+          "file": "references/models/happywan.md",
+          "bytes": 8223,
+          "title": "HappyWan (happywan)"
         },
         "models/kling-4": {
           "file": "references/models/kling-4.md",
@@ -741,7 +754,7 @@
         },
         "models/mira-cinematic": {
           "file": "references/models/mira-cinematic.md",
-          "bytes": 12192,
+          "bytes": 14928,
           "title": "Mira Cinematic (Mira) (mira-cinematic)"
         },
         "models/omni": {
@@ -786,7 +799,7 @@
         },
         "selection": {
           "file": "references/selection.md",
-          "bytes": 5654,
+          "bytes": 6831,
           "title": "Selecting the model"
         },
         "textures": {
