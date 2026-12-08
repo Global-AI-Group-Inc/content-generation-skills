@@ -1,7 +1,7 @@
 # Image models on Mira
 
 Fourteen models, one pipeline. Every model costs three credits per image except Muse Image at one,
-Seedream 5.5 at two, Seedream 5 Pro and Nano Banana 2.1 at four, Ideogram 4.5 at six and the premium tier at eight: Nano Banana Pro and GPT
+Seedream 5.5 at two, Seedream 5 Pro at four, Nano Banana 3 at five, Ideogram 4.5 at six and the premium tier at eight: Nano Banana Pro and GPT
 Image 2.6 and 2.5 Sunburst.
 Pick the pricier ones only when their strengths are needed.
 
@@ -51,16 +51,21 @@ prices, offers, packaging copy, posters, infographics, diagrams. One design that
 several languages. Many reference photos blended while several people stay recognisable. Honours
 tall ratios. Premium price.
 
-## nano-banana-2.1
+## nano-banana-3
 
-Google's newer, faster Nano Banana, four credits - half the premium price. Sharp, legible text
-in any language including Cyrillic, infographics, diagrams and layouts with several text blocks;
-put every word in double quotes with its place and look, and write prose rather than tags. The
-only model with the panoramic ratios 21:9, 4:1 and 8:1 (wide banners, site headers, strips) and
-1:4 and 1:8 (tall scrolls, skyscraper banners); describe a panorama along its long side - what
-sits left, centre and right - so it reads as one continuous scene. Holds every ratio exactly.
-Takes up to fourteen reference photos (ten objects and four people). For the hardest multi-person
-blends and maximum polish, nano-banana-pro is still the pick.
+Google's newest Nano Banana (December 2026, it replaced 2.1), five credits. The sharpest legible
+text of the Nano Banana line in any language including Cyrillic, infographics, diagrams and
+layouts with several text blocks; put every word in double quotes with its place and look, and
+write prose rather than tags. The only model with the panoramic ratios 21:9, 4:1 and 8:1 (wide
+banners, site headers, strips) and 1:4 and 1:8 (tall scrolls, skyscraper banners); describe a
+panorama along its long side - what sits left, centre and right - so it reads as one continuous
+scene. Holds every ratio exactly and goes up to 8K. Draws a true transparent background
+(`background: transparent` - an RGBA PNG for stickers, icons, logos and cut-outs): describe only
+the subject and its edges, say where glass, smoke or hair is see-through, and never mention a
+checkerboard, a white, black or plain backdrop - that paints the backdrop in. Takes up to fourteen
+reference photos (ten objects and four people); to change one element of a photo, say to change
+only that element and keep everything else exactly as it is. For the hardest multi-person blends
+and maximum polish, nano-banana-pro is still the pick.
 
 ## seedream-4
 
@@ -121,7 +126,7 @@ text is the weakest of the lineup; never pick it for copy. Returns 2:3 for tall 
 ## Resolution
 
 GPT Image 1K (default) / 2K / 4K, priced as a multiple of the quality level; Nano Banana Pro 2K / 4K;
-Nano Banana 2.1 1K / 2K / 4K; Seedream 4 2K / 4K at no extra cost; Seedream 5.5 2K / 1.5K / 1K at one
+Nano Banana 3 1K (4 credits) / 2K (5) / 4K (10) / 8K (28) - 8K only for print or a giant screen; Seedream 4 2K / 4K at no extra cost; Seedream 5.5 2K / 1.5K / 1K at one
 price. FLUX.2 Pro 1K (default) or 2K - up to 4 MP in the exact ratio, five credits instead of three.
 Seedream 5 Pro and Ideogram 4.5 render 2K by default and offer 1K at the same price; neither goes
 higher. Ideogram 4.5 also has its own quality level: high (default, 6 credits), medium (4) or
@@ -130,7 +135,7 @@ or shown big: it does not make a mid shot more detailed by itself (optics.md).
 
 ## How many reference photos
 
-GPT Image 2, 2.5 and 2.6 take up to 16; Nano Banana Pro and 2.1 up to 14; Seedream 4 and 4K up to 14;
+GPT Image 2, 2.5 and 2.6 take up to 16; Nano Banana Pro and 3 up to 14; Seedream 4 and 4K up to 14;
 Seedream 5 Pro and 5.5 up to 10; Muse Image up to 10; FLUX.2 Pro up to 8; Ideogram 4.5 up to 5 (the
 first one is the canvas it edits). An attached AI Blogger, location, product or film cast takes its
 slots first, so fewer of the user's own photos fit; anything past the cap is dropped from the end.
@@ -139,7 +144,7 @@ More references is not better by itself: name in the prompt what to take from ea
 ## The rule that outranks the rest
 
 Aspect ratio overrides everything above. When the ratio must be exact, pick gpt-image-2.6-flare,
-gpt-image-2.6-sunburst, the 2.5 pair, nano-banana-pro, nano-banana-2.1, muse-image, ideogram-4.5 or a seedream model.
-The panoramic 21:9, 4:1, 8:1, 1:4 and 1:8 exist only on nano-banana-2.1; any other model renders
+gpt-image-2.6-sunburst, the 2.5 pair, nano-banana-pro, nano-banana-3, muse-image, ideogram-4.5 or a seedream model.
+The panoramic 21:9, 4:1, 8:1, 1:4 and 1:8 exist only on nano-banana-3; any other model renders
 them 1:1. Leave the model empty only if nothing
 fits; it then falls back to gpt-image-2.

@@ -1,6 +1,6 @@
 {
   "schema": "visual-guides-catalog-1",
-  "snapshot": "0.7.56",
+  "snapshot": "0.7.57",
   "repo": "https://github.com/Global-AI-Group-Inc/content-generation-skills",
   "tools": {},
   "skills": [
@@ -19,7 +19,7 @@
         "gpt-image-2",
         "gpt-image-2.6-flare",
         "nano-banana-pro",
-        "nano-banana-2.1",
+        "nano-banana-3",
         "muse-image"
       ],
       "order": 10,
@@ -66,7 +66,7 @@
         "gpt-image-2.6-flare",
         "gpt-image-2.6-sunburst",
         "nano-banana-pro",
-        "nano-banana-2.1",
+        "nano-banana-3",
         "gpt-image-2",
         "muse-image",
         "ideogram-4.5"
@@ -132,7 +132,7 @@
         "gpt-image-2",
         "gpt-image-2.6-flare",
         "nano-banana-pro",
-        "nano-banana-2.1"
+        "nano-banana-3"
       ],
       "order": 60,
       "icon": "sparkles",
@@ -170,7 +170,7 @@
         "gpt-image-2",
         "gpt-image-2.6-flare",
         "nano-banana-pro",
-        "nano-banana-2.1"
+        "nano-banana-3"
       ],
       "order": 80,
       "icon": "box",
@@ -190,7 +190,7 @@
         "gpt-image-2",
         "gpt-image-2.6-flare",
         "nano-banana-pro",
-        "nano-banana-2.1"
+        "nano-banana-3"
       ],
       "order": 90,
       "icon": "grid-2x2",
@@ -239,7 +239,7 @@
       "attribution": "",
       "summary": "Short paid creative on Mira AI: a bold ad clip or a banner with a hook in the first beat, an offer and a clean closing frame",
       "entry": "SKILL.md",
-      "entryBytes": 5546,
+      "entryBytes": 5542,
       "hasNotice": false,
       "sections": {}
     },
@@ -290,7 +290,7 @@
       "attribution": "",
       "summary": "Hand-drawn anime on Mira AI: cel-shaded characters, painted backgrounds, drawn camera, not footage",
       "entry": "SKILL.md",
-      "entryBytes": 3790,
+      "entryBytes": 3788,
       "hasNotice": false,
       "sections": {}
     },
@@ -538,9 +538,9 @@
       "source": "https://github.com/Global-AI-Group-Inc/content-generation-skills/tree/main/skills/mira-image-prompting",
       "license": "MIT",
       "attribution": "",
-      "summary": "How to write stills for Mira AI's image models: GPT Image 2, 2.5 and 2.6, Nano Banana Pro and 2.1, Seedream 4, 4K and 5 Pro, Muse Image, Ideogram 4.5, Flux",
+      "summary": "How to write stills for Mira AI's image models: GPT Image 2, 2.5 and 2.6, Nano Banana Pro and 3, Seedream 4, 4K and 5 Pro, Muse Image, Ideogram 4.5, Flux",
       "entry": "SKILL.md",
-      "entryBytes": 4256,
+      "entryBytes": 4248,
       "hasNotice": false,
       "sections": {
         "composition": {
@@ -570,7 +570,7 @@
         },
         "models": {
           "file": "references/models.md",
-          "bytes": 8471,
+          "bytes": 8996,
           "title": "Image models on Mira"
         },
         "optics": {
@@ -586,7 +586,7 @@
       "attribution": "",
       "summary": "Pixel art on Mira AI: sprites on a visible grid, a limited palette, stair-stepped edges, motion in held frames",
       "entry": "SKILL.md",
-      "entryBytes": 3507,
+      "entryBytes": 3505,
       "hasNotice": false,
       "sections": {}
     },
@@ -622,7 +622,7 @@
       "attribution": "",
       "summary": "Stylised 3D animation and CGI key visuals on Mira AI: the look of a modern animated feature, appealing simplified shapes, designed studio light, bouncy timing",
       "entry": "SKILL.md",
-      "entryBytes": 3620,
+      "entryBytes": 3618,
       "hasNotice": false,
       "sections": {}
     },
@@ -642,7 +642,7 @@
       "attribution": "",
       "summary": "Creator-style clips and photos on Mira AI: phone-shot, handheld, someone talking to the camera, a review, an unboxing, a how-to, a testimonial",
       "entry": "SKILL.md",
-      "entryBytes": 6592,
+      "entryBytes": 6590,
       "hasNotice": false,
       "sections": {}
     },
