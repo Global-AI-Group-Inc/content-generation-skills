@@ -28,6 +28,16 @@ control over edits, and it keeps one character, place or product identical acros
 draws its own characters, bloggers, locations and props on it. Honours the ratio exactly. Slower
 than Flare, so not for drafts.
 
+Both 2.6 models draw two more kinds of output. Option `format: gif` (8 credits, whatever the
+quality) returns a real animated GIF next to its first frame (`files[]`, role `gif`), with
+`frames` 9 (default), 6 or 16: write one short looping action - a wave, a blink, steam rising, a
+logo that pops - and say it loops; no camera moves, no scene changes, no text that must change
+between frames. Option `format: svg` (14 credits) returns a true vector file next to a PNG preview
+(`files[]`, role `svg`) for logos, icons, badges and flat illustrations: flat fills, few shapes,
+clean outlines, no photographic texture; it takes no reference photos. Option `complexity` high
+(default), medium or low sets how much detail the model draws - low for clean icons and minimal
+posters, free.
+
 ## gpt-image-2.5-flare
 
 The previous GPT image generation at the fast three-credit tier, served straight from OpenAI. The same
@@ -49,7 +59,8 @@ faithful. Honours the ratio exactly. Slower than Flare, so not for drafts.
 Legible in-image text in any language and the only model to trust with Cyrillic. Headlines,
 prices, offers, packaging copy, posters, infographics, diagrams. One design that must exist in
 several languages. Many reference photos blended while several people stay recognisable. Honours
-tall ratios. Premium price.
+tall ratios. Premium price. Option `web_search: true` grounds it in Google Search, so a real
+landmark, a current product or a recent event comes out recognisable when you name it.
 
 ## nano-banana-3
 
@@ -102,7 +113,8 @@ lineup: on an attached photo it changes only what the brief names and leaves eve
 as it was, so one image can be refined step by step, each result fed back as the next reference.
 Option `background: transparent` returns a PNG with a real alpha channel, for stickers, cut-outs
 and design assets. Ratios are 1:1, 3:4, 2:3, 9:16, 4:3, 3:2, 16:9 and 21:9; it has no 4:5 or
-5:4, and no 4K. Keep on-image text to a short line in quotes. Served through Pika.
+5:4. Option `resolution: 4k` (5 credits, up to 3840x2160) is for print and big screens only.
+Keep on-image text to a short line in quotes.
 
 ## muse-image
 
