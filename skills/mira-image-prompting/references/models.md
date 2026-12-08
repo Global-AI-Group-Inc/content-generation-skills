@@ -65,7 +65,13 @@ the subject and its edges, say where glass, smoke or hair is see-through, and ne
 checkerboard, a white, black or plain backdrop - that paints the backdrop in. Takes up to fourteen
 reference photos (ten objects and four people); to change one element of a photo, say to change
 only that element and keep everything else exactly as it is. For the hardest multi-person blends
-and maximum polish, nano-banana-pro is still the pick.
+and maximum polish, nano-banana-pro is still the pick. With options `format: svg` (12 credits) it
+returns an editable layered SVG next to a PNG preview (`files[]`, role `svg`) - for logos, icons,
+flat illustrations and simple posters, not for photographs; keep the shapes flat and few. Over a
+finished image the same model also upscales to 2K / 4K / 8K, cuts a subject onto transparency,
+splits a picture into full-canvas layers and changes only a masked area: those are their own tools
+(`upscale_image`, `cutout_image`, `split_image_layers` with engine `nano-banana-3`, `edit_image_area`),
+see mira-generate media-ops.md.
 
 ## seedream-4
 

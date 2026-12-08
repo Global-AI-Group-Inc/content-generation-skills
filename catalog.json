@@ -1,6 +1,6 @@
 {
   "schema": "visual-guides-catalog-1",
-  "snapshot": "0.7.57",
+  "snapshot": "0.7.58",
   "repo": "https://github.com/Global-AI-Group-Inc/content-generation-skills",
   "tools": {},
   "skills": [
@@ -469,7 +469,7 @@
       "attribution": "",
       "summary": "Generate images and video on Mira AI through its MCP server: connect, pick a model, attach the user's AI Blogger, location or product, write the prompt, pass a playbook skill, wait for the result, extend or upscale a clip",
       "entry": "SKILL.md",
-      "entryBytes": 21312,
+      "entryBytes": 21799,
       "hasNotice": false,
       "sections": {
         "ai-blogger": {
@@ -504,7 +504,7 @@
         },
         "media-ops": {
           "file": "references/media-ops.md",
-          "bytes": 11076,
+          "bytes": 12744,
           "title": "Clip operations"
         },
         "miracle": {
@@ -570,7 +570,7 @@
         },
         "models": {
           "file": "references/models.md",
-          "bytes": 8996,
+          "bytes": 9564,
           "title": "Image models on Mira"
         },
         "optics": {

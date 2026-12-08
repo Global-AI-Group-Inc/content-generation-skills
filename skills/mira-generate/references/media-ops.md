@@ -180,3 +180,26 @@ become the visual references; `durationSeconds` 5 to 15; `language` for the scri
 (the prompt is always English); `platform` as a hint. Then run `generate_video` with the prompt
 and the same references, and voice the text with `voiceover_video` on the finished clip
 (mira-audio). Priced with `estimate_cost` kind `marketing`.
+
+## Image operations (Nano Banana 3)
+
+Four tools over a finished IMAGE - a Mira image (`sourceGenerationId`, `imageIndex` when the
+generation has several) or an upload (`libraryItemId`, `create_upload` kind `image`). Each returns
+a new generation; the original stays. Quote with `estimate_cost` kind `image_op`, model = the
+operation.
+
+| Tool | Price | What comes back |
+|---|---|---|
+| `upscale_image` | `target` `2k` 5, `4k` 10 (default), `8k` 28 | The same picture with real detail at that size. 8K needs a source of at least 2K: upscale to 4K first. |
+| `cutout_image` | 8 | The subject (or what `subject` names) in place on a transparent canvas, an RGBA PNG; glass, smoke and hair stay partly see-through. For a VIDEO matte use `remove_background`. |
+| `split_image_layers` with `engine: "nano-banana-3"` | 5 per layer, 30 reserved | 3-6 full-canvas layers the size of the source: the background with the elements removed and filled in, then each element alone on transparency. `prompt` may name the elements. Unused reserve is returned. |
+| `edit_image_area` | 5 | Only the area painted WHITE in a mask PNG changes; everything else stays pixel for pixel. |
+
+```text
+edit_image_area {"sourceGenerationId": "<image>", "maskUrl": "<uploaded PNG>", "prompt": "Replace the paper straw with a fresh sprig of mint"}
+```
+
+The mask is a PNG the size of the source - white where to change, black elsewhere - uploaded with
+`upload_reference_image` or `create_upload` first; its URL goes in `maskUrl`. The prompt starts
+with a verb and says only what goes into the area. When nothing is masked, change the picture with
+`generate_image` and the image as a reference instead.

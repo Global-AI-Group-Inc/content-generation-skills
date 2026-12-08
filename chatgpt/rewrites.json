@@ -8,11 +8,11 @@
   "override": {
     "skills/mira-generate/SKILL.md": {
       "with": "chatgpt/overrides/skills/mira-generate/SKILL.md",
-      "sha256": "4f47ecb5f00ea308f838fc18559d0c4a21885090d75ca91a813a83d639f944b3"
+      "sha256": "5e60e50b2f40e4b878ff69d2a44ebbceb981bcc9f1c2348d4deee367ed63799b"
     },
     "skills/mira-generate/references/media-ops.md": {
       "with": "chatgpt/overrides/skills/mira-generate/references/media-ops.md",
-      "sha256": "3a8c0645d50692986ea22b27f28089f33c4a5b9298c85fac35b5bde9cfca3bb4"
+      "sha256": "8f059672c04569a82d9ae97a7e6550207b5ff579a52283c3dce579e44ed28387"
     },
     "skills/mira-audio/SKILL.md": {
       "with": "chatgpt/overrides/skills/mira-audio/SKILL.md",
