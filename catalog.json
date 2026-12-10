@@ -1,6 +1,6 @@
 {
   "schema": "visual-guides-catalog-1",
-  "snapshot": "0.7.59",
+  "snapshot": "0.7.60",
   "repo": "https://github.com/Global-AI-Group-Inc/content-generation-skills",
   "tools": {},
   "skills": [
@@ -747,6 +747,11 @@
           "bytes": 8360,
           "title": "Kling 3.0 (kling)"
         },
+        "models/magi-2": {
+          "file": "references/models/magi-2.md",
+          "bytes": 5698,
+          "title": "MAGI-2 (Sand AI) (magi-2)"
+        },
         "models/minimax": {
           "file": "references/models/minimax.md",
           "bytes": 7839,
@@ -799,7 +804,7 @@
         },
         "selection": {
           "file": "references/selection.md",
-          "bytes": 6831,
+          "bytes": 7301,
           "title": "Selecting the model"
         },
         "textures": {
