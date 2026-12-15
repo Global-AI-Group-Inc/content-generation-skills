@@ -8,7 +8,7 @@
   "override": {
     "skills/mira-generate/SKILL.md": {
       "with": "chatgpt/overrides/skills/mira-generate/SKILL.md",
-      "sha256": "5e60e50b2f40e4b878ff69d2a44ebbceb981bcc9f1c2348d4deee367ed63799b"
+      "sha256": "8757de04a54bf4166321837b44370b6c9d5b02c0b0a57ecdb657b245c850ddfb"
     },
     "skills/mira-generate/references/media-ops.md": {
       "with": "chatgpt/overrides/skills/mira-generate/references/media-ops.md",

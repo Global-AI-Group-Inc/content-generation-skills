@@ -167,11 +167,12 @@ the whole clip) plus the source seconds it reads (up to 45), at the tier's rate;
 
 ## Drafts and finals
 
-`generate_video` with `draft=true` on `seedance-2-5` renders a 480p take for a fraction of the price.
+`generate_video` with `draft=true` on `seedance-2-5` or `kling-4-5` renders a 480p take for a fraction of the price.
 Iterate on drafts, then `finalize_draft` the one the user picks: the provider re-renders THAT take in
 1080p with the same seed, prompt, references and sound. It is a new render, not an upscale, so fine
-texture, tiny text and crowds can shift slightly. A draft can be finalized once, within 7 days, and
-cannot be extended or upscaled; a 1080p final extends in 1080p at the 1080p price. Drafts do not
+texture, tiny text and crowds can shift slightly. A draft can be finalized once, within 7 days (14 on `kling-4-5`), and
+cannot be extended or upscaled; a 1080p final extends in 1080p at the 1080p price. On `kling-4-5` a
+draft is 9 credits per 5 s and its final 35; that model never extends, so its final is where the shot ends. Drafts do not
 combine with keyframe anchors (`startImageUrl`/`endImageUrl`).
 
 When the user already knows the shot, skip the drafts: `quality="hd"` renders `seedance-2-5`

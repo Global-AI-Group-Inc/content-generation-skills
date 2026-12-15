@@ -1,6 +1,6 @@
 {
   "schema": "visual-guides-catalog-1",
-  "snapshot": "0.7.60",
+  "snapshot": "0.7.61",
   "repo": "https://github.com/Global-AI-Group-Inc/content-generation-skills",
   "tools": {},
   "skills": [
@@ -469,7 +469,7 @@
       "attribution": "",
       "summary": "Generate images and video on Mira AI through its MCP server: connect, pick a model, attach the user's AI Blogger, location or product, write the prompt, pass a playbook skill, wait for the result, extend or upscale a clip",
       "entry": "SKILL.md",
-      "entryBytes": 21797,
+      "entryBytes": 21817,
       "hasNotice": false,
       "sections": {
         "ai-blogger": {
@@ -494,7 +494,7 @@
         },
         "locks-and-references": {
           "file": "references/locks-and-references.md",
-          "bytes": 14069,
+          "bytes": 14229,
           "title": "References, locks and failure handling"
         },
         "marketing-studio": {
@@ -697,9 +697,9 @@
       "source": "https://github.com/Global-AI-Group-Inc/content-generation-skills/tree/main/skills/mira-video-prompting",
       "license": "MIT",
       "attribution": "",
-      "summary": "Which of Mira's video models to pick (the live list is in references/selection.md) and how each one treats a prompt: Seedance 2.5, Runway Gen-4.5, Kling 4.0, Kling 3.0 (and Turbo), Gemini Omni Flash, MiniMax H3, HappyHorse, Wan 3.0, HappyWa",
+      "summary": "Which of Mira's video models to pick (the live list is in references/selection.md) and how each one treats a prompt: Seedance 2.5, Runway Gen-4.5, Kling 4.5 Preview, Kling 4.0, Kling 3.0 (and Turbo), Gemini Omni Flash, MiniMax H3, HappyHors",
       "entry": "SKILL.md",
-      "entryBytes": 6642,
+      "entryBytes": 6971,
       "hasNotice": false,
       "sections": {
         "action": {
@@ -726,6 +726,11 @@
           "file": "references/models/happywan.md",
           "bytes": 8223,
           "title": "HappyWan (happywan)"
+        },
+        "models/kling-4-5": {
+          "file": "references/models/kling-4-5.md",
+          "bytes": 3612,
+          "title": "Kling 4.5 Preview (kling-4-5)"
         },
         "models/kling-4": {
           "file": "references/models/kling-4.md",
@@ -804,7 +809,7 @@
         },
         "selection": {
           "file": "references/selection.md",
-          "bytes": 7301,
+          "bytes": 7858,
           "title": "Selecting the model"
         },
         "textures": {
