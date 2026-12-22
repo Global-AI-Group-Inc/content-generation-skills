@@ -134,10 +134,11 @@ clips are bound: an unbound track is ignored.
 
 `extend_video` takes `referenceImageUrls`, `referenceVideoUrls` and `referenceAudioUrls` too, on
 the models that accept references beside a continuation. `seedance-2-5` takes photos, clips and
-audio; `happywan` takes up to fifty photos, nine clips and ten tracks; `omni` takes PHOTOS beside
+audio; `happywan` takes up to fifty photos, nine clips and ten tracks; `muse-video-2` takes up to
+twenty photos and five tracks but no clips; `omni` takes PHOTOS beside
 its continuation (a photo attached to an extend turn really is used - a car photo put the car in
-the continuation) but no clips; Veo and `muse-video-2` continue from the footage
-alone and refuse references rather than dropping them silently.
+the continuation) but no clips; Veo continues from the footage
+alone and refuses references rather than dropping them silently.
 
 The numbering shifts by one: the source clip itself is `@Video1`, so your clips start at
 `@Video2`, and one fewer fits than on a fresh render. Their seconds count towards the provider's
