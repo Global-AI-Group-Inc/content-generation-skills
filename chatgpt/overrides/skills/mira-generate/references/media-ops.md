@@ -15,7 +15,7 @@ Sound (voice, music, effects, captions, stems, transcripts) is in mira-audio.
 | `reframe_video` | 15 s | `reframe` |
 | `remove_background` | 30 s | `rembg` |
 | `swap_object` | 10 s (at least 3 s) | `swap` |
-| `draw_edit_video` | 4 to 30 s | `draw_edit` (model = resolution `480p`, `720p` or `1080p`) |
+| `draw_edit_video` | 4 to 30 s | `draw_edit` (model = resolution `480p`, `720p` or `1080p`, or `seedance-2-6:<resolution>`) |
 
 ## modify_video
 
@@ -63,8 +63,11 @@ swap_object {"sourceGenerationId": "<clip>", "target": "product", "imageUrls": [
 
 ## draw_edit_video
 
+`engine`: `seedance-2-5` (default; `480p`, `720p`, `1080p` at 5, 10 and 23 credits per second) or
+`seedance-2-6` (`720p`, `1080p`, `4k` at 11, 27 and 44). Take 2.6 when the result must be 4K.
+
 Draw to Edit: the user marks on ONE frame of the clip WHERE to change (circles, arrows,
-scribbles, short notes) and says WHAT to change; Seedance 2.5 edit changes only that area across
+scribbles, short notes) and says WHAT to change; Seedance changes only that area across
 the whole clip and keeps people, motion, camera, timing and the clip's sound. The marks only point
 at the area - they never appear in the result. Pass the marked frame as `frameImageUrl`, or the
 drawing alone as `overlayImageUrl` (a transparent PNG the size of the frame) and Mira lays it over

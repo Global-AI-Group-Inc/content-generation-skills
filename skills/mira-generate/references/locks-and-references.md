@@ -58,7 +58,7 @@ content cannot be mixed with reference media content"*, and the platform refuses
 a single credit is spent rather than letting you pay for a request the provider will reject. Make
 two calls when you need both: one to build the frame, one to animate it.
 
-A target end frame is accepted by `seedance-2-5`, `kling`, `minimax`, `omni`, `happywan`,
+A target end frame is accepted by `seedance-2-5`, `seedance-2-6`, `kling`, `minimax`, `omni`, `happywan`,
 `happywan-prime` and the whole Veo family; `list_models` reports `supports_last_frame` per model,
 and everything else refuses with `end_frame_not_supported`. On most of them `endImageUrl` needs
 `startImageUrl` alongside it - a clip cannot land on a frame without starting from one. `minimax`,
@@ -67,7 +67,7 @@ starts wherever the model likes and simply has to land there.
 `list_models` flags that as `supports_last_frame_only`.
 
 Each family carries the anchors differently, which matters only when something goes wrong:
-`seedance-2-5` and `wan3` send them as separate content roles, `happywan` as first- and last-frame
+`seedance-2-5`, `seedance-2-6` and `wan3` send them as separate content roles, `happywan` as first- and last-frame
 fields, Veo as a `lastFrame` field, and
 `omni` as plain words inside the prompt ("start exactly on photo 1 and land exactly on the last
 photo") - Omni 1.2 deprecated its control tags. On `omni` a first-and-last-frame clip runs 3-10 s.
@@ -81,17 +81,21 @@ shot reconciling two different rooms.
 
 `referenceVideoUrls` on `generate_video` takes public HTTPS clips (mp4/mov, up to
 200 MB each). The model borrows their motion, camera work, pacing or grade - never the people,
-the place or the product in them. Only `seedance-2-5`, `seedance`, `minimax`, `wan3`, `wan3-prime`, `wan`,
+the place or the product in them. Only `seedance-2-5`, `seedance-2-6`, `seedance`, `minimax`, `wan3`, `wan3-prime`, `wan`,
 `happywan`, `happywan-prime`, `kling` (one clip, 3-10 s, Kling 3.0 Omni: `@video_1`, native audio
 off) accept clips; `omni` does NOT - its video port is closed on our key;
 every other model refuses with `video_not_supported`. How many and how long differs per model -
-`seedance-2-5` takes ten of up to 30 s, `wan3` five of 15 s, `happywan` ten of 2-45 s with 45 s in
+`seedance-2-5` and `seedance-2-6` take ten, 30 s in all, `wan3` five of 15 s, `happywan` ten of 2-45 s with 45 s in
 all, `kling` one of 3-10 s - so read
 `max_videos`, `video_ref_max_seconds`, `video_ref_min_seconds` and
 `video_ref_max_seconds` from `list_models` instead of assuming three. Bind each clip in the prompt the way the model's file says: `@Video1`
 on Seedance, `Video 1` on Wan and HappyWan, `reference video 1` on MiniMax, `<VIDEO_REF_0>` on
 Omni - an unbound clip is ignored. A clip this account generated earlier (`list_generations`) is a valid
 URL, which makes "do it again with this motion" a one-call job.
+
+On `seedance-2-5` and `seedance-2-6` the seconds of the clips are paid: the price is (clip seconds +
+output seconds) at the tier's rate whenever that is more than the plain price. Quote it with
+`estimate_cost` and `videoRefSeconds` = the total length of the clips.
 
 Seedance (ModelArk) screens reference clips the way it screens photos: a clip that shows a
 real-looking person who is not one of the account's AI Bloggers is refused before billing
@@ -104,7 +108,7 @@ path, the framing and the cuts - do not copy its figures, surfaces or colours". 
 video never do the same job.
 
 `imageRole` on `generate_video` says what a SINGLE photo is for: `reference` - it shows the hero, the
-place or the product and the model builds its own first frame (`seedance-2-5`, `seedance`, `veo*`,
+place or the product and the model builds its own first frame (`seedance-2-5`, `seedance-2-6`, `seedance`, `veo*`,
 `minimax`, `wan*`, `happywan*`, `omni`, `kling`, `muse-video-2`); `start_frame` - the photo is the literal opening
 frame the clip grows out of; `auto` (default) - a reference on every model that has the mode, a
 start frame on `runway`,
@@ -122,18 +126,18 @@ mood - never the motion or the camera. When the character is the user's AI Blogg
 ## Audio references
 
 `referenceAudioUrls` on `generate_video` takes tracks (mp3/wav) the model borrows a voice, timbre
-or rhythm from. `seedance-2-5` takes up to ten, `happywan`/`happywan-prime` up to ten of 2-45 s with
+or rhythm from. `seedance-2-5` and `seedance-2-6` take up to ten, `happywan`/`happywan-prime` up to ten of 2-45 s with
 45 s in all, and `wan3`/`wan3-prime` and `muse-video-2` up to five; `list_models`
 reports `max_audios` per model, and everything else refuses. The provider needs at least
 one photo or clip attached alongside - audio on its own is refused
-(`audio_requires_visual_reference`). Bind each in the prompt as `@Audio1` (`Audio 1` on HappyWan,
+(`audio_requires_visual_reference`); `seedance-2-6` is the exception and takes a track alone. Bind each in the prompt as `@Audio1` (`Audio 1` on HappyWan,
 which numbers photos, clips and tracks separately: `Image 3`, `Video 2`, `Audio 1`), the same way
 clips are bound: an unbound track is ignored.
 
 ## References beside a continuation
 
 `extend_video` takes `referenceImageUrls`, `referenceVideoUrls` and `referenceAudioUrls` too, on
-the models that accept references beside a continuation. `seedance-2-5` takes photos, clips and
+the models that accept references beside a continuation. `seedance-2-5` and `seedance-2-6` take photos, clips and
 audio; `happywan` takes up to fifty photos, nine clips and ten tracks; `muse-video-2` takes up to
 twenty photos and five tracks but no clips; `omni` takes PHOTOS beside
 its continuation (a photo attached to an extend turn really is used - a car photo put the car in
@@ -147,13 +151,16 @@ references rather than sending more of them.
 
 ## Continuing backward
 
-`extend_video` with `direction="backward"` (`seedance-2-5`, `happywan`, `happywan-prime`) writes a
+`extend_video` with `direction="backward"` (`seedance-2-5`, `seedance-2-6`, `happywan`, `happywan-prime`) writes a
 prequel: the new segment is stitched IN FRONT of the clip. The source is still `@Video1`, but now
 it is where the new shot
 must end, not where it starts. Write the moments before the clip opens and land on its first frame:
 the same subjects, poses and framing at the instant the clip begins. Do not describe what the clip
 itself shows. The price and the steps are the same as forward; `list_models` reports
 `extend_directions` per model, and a forward-only model refuses rather than extending the wrong way.
+
+On both Seedance models an extension costs (source seconds + added seconds) at the tier's rate, so a
+long source makes it dearer; quote it with `estimate_cost`.
 
 ## Continuing at both ends
 
@@ -178,18 +185,25 @@ combine with keyframe anchors (`startImageUrl`/`endImageUrl`).
 
 When the user already knows the shot, skip the drafts: `quality="hd"` renders `seedance-2-5`
 straight to 1080p at the same 1080p price a final costs (about 100 credits per 5 s). Drafting
-first pays off only when there are several takes to choose from. `list_models` reports
+first pays off only when there are several takes to choose from. `seedance-2-6` has no draft and no
+480p: try the idea on `seedance-2-5`, or render 720p straight away. `list_models` reports
 `supports_hd`.
 
 Every model with more than one resolution takes the same `quality` parameter; the tier a model
 offers is in its row of [selection.md](../../mira-video-prompting/references/selection.md).
 `sd` is the tier below the standard one (720p on `kling`, `kling-turbo`, `kling-motion`, `minimax`,
 `wan3`, `wan3-prime`, `happyhorse`; 360p on `omni`) for cheap tries, `ld` is 480p on `wan3`,
-`wan3-prime`, `happywan` and `happywan-prime`, `hd` is 1080p on `kling-4`, `seedance-2-5`, `omni`,
+`wan3-prime`, `happywan` and `happywan-prime`, `hd` is 1080p on `kling-4`, `seedance-2-5`, `seedance-2-6`, `omni`,
 `happywan` and `happywan-prime` (720p is their base, 1080p costs twice as much), `uhd` is 4K on
-`kling` and `omni`. Each tier has its own price - quote it with `estimate_cost` - and a tier the
+`kling`, `omni` and `seedance-2-6` (178 credits per 5 s; its 720p is 45 and 1080p 110). Each tier has its own price - quote it with `estimate_cost` - and a tier the
 model lacks
 is refused before any charge. `runway` renders at one resolution.
+
+## MOV master
+
+`outputFormat="mov"` on `generate_video` with `seedance-2-5` or `seedance-2-6` also returns the
+provider's MOV file for editing (the result's `master_mov`) next to the MP4, at the same price. Every
+other model refuses it (`output_format_not_supported`) before any charge. Extensions come as MP4 only.
 
 ## Seeds
 
@@ -200,7 +214,7 @@ variation; a model change discards it.
 
 - 401 on `tools/call`: the sign-in was not completed. Ask the user to finish it in the browser.
 - `out_of_credits`: say so plainly and stop. Do not retry with a cheaper model unasked.
-- `moderation_blocked`: the provider refused the input. A refused face on `seedance-2-5` has already
+- `moderation_blocked`: the provider refused the input. A refused face on `seedance-2-5` or `seedance-2-6` has already
   been retried once as a temporary asset and, failing that, as a composed start frame; a
   refusal after both means the photo will not pass -
   describe the person instead of attaching it. Do not resubmit the identical call in a loop:

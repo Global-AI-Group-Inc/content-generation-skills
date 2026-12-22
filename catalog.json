@@ -1,6 +1,6 @@
 {
   "schema": "visual-guides-catalog-1",
-  "snapshot": "0.7.62",
+  "snapshot": "0.7.63",
   "repo": "https://github.com/Global-AI-Group-Inc/content-generation-skills",
   "tools": {},
   "skills": [
@@ -351,7 +351,7 @@
       "attribution": "",
       "summary": "Build and shoot scenes inside the user's own Blender through the Mira MCP: block out a set with primitives, place lights and a camera, import generated 3D assets, animate, then turn a viewport playblast into a finished clip with a video mod",
       "entry": "SKILL.md",
-      "entryBytes": 11434,
+      "entryBytes": 11450,
       "hasNotice": false,
       "sections": {
         "blockout": {
@@ -469,7 +469,7 @@
       "attribution": "",
       "summary": "Generate images and video on Mira AI through its MCP server: connect, pick a model, attach the user's AI Blogger, location or product, write the prompt, pass a playbook skill, wait for the result, extend or upscale a clip",
       "entry": "SKILL.md",
-      "entryBytes": 21912,
+      "entryBytes": 22037,
       "hasNotice": false,
       "sections": {
         "ai-blogger": {
@@ -494,7 +494,7 @@
         },
         "locks-and-references": {
           "file": "references/locks-and-references.md",
-          "bytes": 14335,
+          "bytes": 15475,
           "title": "References, locks and failure handling"
         },
         "marketing-studio": {
@@ -504,12 +504,12 @@
         },
         "media-ops": {
           "file": "references/media-ops.md",
-          "bytes": 13023,
+          "bytes": 13239,
           "title": "Clip operations"
         },
         "miracle": {
           "file": "references/miracle.md",
-          "bytes": 9984,
+          "bytes": 10179,
           "title": "Miracle"
         },
         "playbooks": {
@@ -697,9 +697,9 @@
       "source": "https://github.com/Global-AI-Group-Inc/content-generation-skills/tree/main/skills/mira-video-prompting",
       "license": "MIT",
       "attribution": "",
-      "summary": "Which of Mira's video models to pick (the live list is in references/selection.md) and how each one treats a prompt: Seedance 2.5, Runway Gen-4.5, Kling 4.5 Preview, Kling 4.0, Kling 3.0 (and Turbo), Gemini Omni Flash, MiniMax H3, HappyHors",
+      "summary": "Which of Mira's video models to pick (the live list is in references/selection.md) and how each one treats a prompt: Seedance 2.5 and 2.6, Runway Gen-4.5, Kling 4.5 Preview, Kling 4.0, Kling 3.0 (and Turbo), Gemini Omni Flash, MiniMax H3, H",
       "entry": "SKILL.md",
-      "entryBytes": 7320,
+      "entryBytes": 7442,
       "hasNotice": false,
       "sections": {
         "action": {
@@ -787,6 +787,11 @@
           "bytes": 10185,
           "title": "ByteDance Seedance 2.5 (seedance-2-5)"
         },
+        "models/seedance-2-6": {
+          "file": "references/models/seedance-2-6.md",
+          "bytes": 10142,
+          "title": "ByteDance Seedance 2.6 (seedance-2-6)"
+        },
         "models/veo-lite": {
           "file": "references/models/veo-lite.md",
           "bytes": 5195,
@@ -814,7 +819,7 @@
         },
         "selection": {
           "file": "references/selection.md",
-          "bytes": 8426,
+          "bytes": 9056,
           "title": "Selecting the model"
         },
         "textures": {

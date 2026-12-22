@@ -2,7 +2,7 @@
 name: mira-video-prompting
 description: >-
   Which of Mira's video models to pick (the live list is in references/selection.md) and how each
-  one treats a prompt: Seedance 2.5, Runway Gen-4.5, Kling 4.5 Preview, Kling 4.0, Kling 3.0 (and Turbo),
+  one treats a prompt: Seedance 2.5 and 2.6, Runway Gen-4.5, Kling 4.5 Preview, Kling 4.0, Kling 3.0 (and Turbo),
   Gemini Omni Flash, MiniMax H3, HappyHorse, Wan 3.0, HappyWan (Wan 4.0),
   Meta Muse Video 2. Use it before any generate_video call on Mira, when the
   user asks "which model", "how long can it be", "does it have sound", "промпт для видео", or pastes
@@ -32,13 +32,14 @@ Name the ONE thing that decides the clip. If any of these is true, take the mode
 | the same, as ONE long continuous take (up to 30 s) with up to 7 reference photos or a reference clip, or a wide 21:9 frame | `kling-4` |
 | fast real-world action, handheld camera, several shots by timecode or lip-synced dialogue in 1080p, up to 45 s in one pass from text or from a first and/or last frame (no reference photos or clips), with a cheap 480p draft to finalize later; the newest Kling | `kling-4-5` |
 | 10, 15 or 30 seconds, heavy referencing, an attached AI Blogger or photo of a person as identity | `seedance-2-5` |
+| the same, but the result must be 4K, or an audio track is the only reference | `seedance-2-6` |
 | an edit of a clip that already exists | `omni`; to restyle, add, remove or replace something in a whole clip of 2-45 s with its length and ratio kept, `edit_video` (HappyWan; Muse Video 2 for 4-30 s in 720p; mira-generate) |
 | a 30 second story in one continuous take with one cast | `wan3`; `wan3-prime` when the user is waiting (same model, about ten times faster) |
 | ONE continuous take longer than 30 s (any whole second up to 45, or an automatic length), or a scene held by many references at once (up to 50 photos, 10 clips and 10 audio tracks), with native sound that can be switched off | `happywan` (Wan 4.0, 720p, 1080p as the `hd` tier); `happywan-prime` when the user is waiting (faster, about 1.4x the price) |
 | a believable emotional performance or a phone-shot creator clip with a real voice: 4-30 s in one take at 720p, quoted dialogue with lip sync, sound always on, up to 20 photos and 5 audio references (a voice or a score), or an opening frame; no end frame, no reference clips | `muse-video-2` |
 | multi-language lip-sync with many character references | `happyhorse` |
 | THIS character repeating the motion of THAT clip (a dance trend, a presenter's gesture) | `kling-motion` — one photo + one driving clip, output as long as the clip; for the user's AI Blogger, `blogger_motion` (mira-generate) |
-| a clip of your own whose motion, camera or grade to follow | `seedance-2-5`, `minimax`, `wan3` / `wan3-prime`, `happywan` / `happywan-prime` (clips up to 45 s) or `omni` with `referenceVideoUrls` |
+| a clip of your own whose motion, camera or grade to follow | `seedance-2-5`, `seedance-2-6`, `minimax`, `wan3` / `wan3-prime`, `happywan` / `happywan-prime` (clips up to 45 s) or `omni` with `referenceVideoUrls` |
 
 If none of them is true, a simple short clip, the answer is one of two by what the clip is FOR:
 `omni` as the working default, cheapest, it cuts on its own and renders on-frame text well, but

@@ -13,13 +13,14 @@ use and what each costs:
   720p, up to 30 photos, about 5 minutes. Offered for any clip of 4-30 s when the platform has it
   switched on; a clip or a photo the engine refuses for a real face is retried automatically, and
   only if that fails does the run go in parts (the price difference comes back). Styles and added
-  people exist only here.
+  people exist only here. The same pass runs on Seedance 2.6 with `engine` `seedance-2-6` at 11
+  credits per second, when the analysis lists it; `auto` never picks it.
 - **In parts** (Kling 3.0 Omni): a clip longer than 10 s is cut into parts of up to 10 s (at scene
   cuts where it has them), each part is rendered on its own and the parts are joined back under the
   original sound. 1080p, up to 4 photos per part, real people's photos allowed, about 5-8 minutes.
 
-`engine` on `miracle` is `auto` (default: one pass when the clip and the cast allow it), `seedance`
-or `kling`. Whether one pass takes photos of real people is in the analysis (`real_person_photos` of
+`engine` on `miracle` is `auto` (default: one pass when the clip and the cast allow it), `seedance`,
+`seedance-2-6` or `kling`. Whether one pass takes photos of real people is in the analysis (`real_person_photos` of
 that engine); when it does not, a real person's photo sends the run in parts.
 
 ## Tools
@@ -28,8 +29,8 @@ that engine); when it does not, a real person's photo sends the run in parts.
 |---|---|---|
 | `list_miracle_presets` | free | The motion library by `shelf`: `preset` (platform clips with fictional people, each already analysed), `community`, `hero`. |
 | `miracle_analyze` | free | Reads a clip: the parts, every person with a position and a description, the objects that can be swapped, the styles, the price. Lives 24 hours. |
-| `miracle` | per second of the clip, by engine | The run itself, on an analysis. One pass: 10 per second (720p); in parts: 6 per second (1080p). A line adds the speech and 1 per second of lip sync. |
-| `estimate_cost` | free | kind `miracle`, `sourceSeconds` = the clip length, `model` = `seedance` or `kling`, `chars` = the line. |
+| `miracle` | per second of the clip, by engine | The run itself, on an analysis. One pass: 10 per second (720p), 11 on Seedance 2.6; in parts: 6 per second (1080p). A line adds the speech and 1 per second of lip sync. |
+| `estimate_cost` | free | kind `miracle`, `sourceSeconds` = the clip length, `model` = `seedance`, `seedance-2-6` or `kling`, `chars` = the line. |
 
 ## Two modes
 
