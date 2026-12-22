@@ -1,6 +1,6 @@
 {
   "schema": "visual-guides-catalog-1",
-  "snapshot": "0.7.61",
+  "snapshot": "0.7.62",
   "repo": "https://github.com/Global-AI-Group-Inc/content-generation-skills",
   "tools": {},
   "skills": [
@@ -469,7 +469,7 @@
       "attribution": "",
       "summary": "Generate images and video on Mira AI through its MCP server: connect, pick a model, attach the user's AI Blogger, location or product, write the prompt, pass a playbook skill, wait for the result, extend or upscale a clip",
       "entry": "SKILL.md",
-      "entryBytes": 21817,
+      "entryBytes": 21912,
       "hasNotice": false,
       "sections": {
         "ai-blogger": {
@@ -494,7 +494,7 @@
         },
         "locks-and-references": {
           "file": "references/locks-and-references.md",
-          "bytes": 14229,
+          "bytes": 14281,
           "title": "References, locks and failure handling"
         },
         "marketing-studio": {
@@ -504,7 +504,7 @@
         },
         "media-ops": {
           "file": "references/media-ops.md",
-          "bytes": 12744,
+          "bytes": 13023,
           "title": "Clip operations"
         },
         "miracle": {
@@ -699,7 +699,7 @@
       "attribution": "",
       "summary": "Which of Mira's video models to pick (the live list is in references/selection.md) and how each one treats a prompt: Seedance 2.5, Runway Gen-4.5, Kling 4.5 Preview, Kling 4.0, Kling 3.0 (and Turbo), Gemini Omni Flash, MiniMax H3, HappyHors",
       "entry": "SKILL.md",
-      "entryBytes": 6971,
+      "entryBytes": 7320,
       "hasNotice": false,
       "sections": {
         "action": {
@@ -767,6 +767,11 @@
           "bytes": 14928,
           "title": "Mira Cinematic (Mira) (mira-cinematic)"
         },
+        "models/muse-video-2": {
+          "file": "references/models/muse-video-2.md",
+          "bytes": 4239,
+          "title": "Meta Muse Video 2 (muse-video-2)"
+        },
         "models/omni": {
           "file": "references/models/omni.md",
           "bytes": 5823,
@@ -809,7 +814,7 @@
         },
         "selection": {
           "file": "references/selection.md",
-          "bytes": 7858,
+          "bytes": 8426,
           "title": "Selecting the model"
         },
         "textures": {

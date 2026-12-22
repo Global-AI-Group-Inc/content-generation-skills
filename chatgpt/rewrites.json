@@ -8,11 +8,11 @@
   "override": {
     "skills/mira-generate/SKILL.md": {
       "with": "chatgpt/overrides/skills/mira-generate/SKILL.md",
-      "sha256": "8757de04a54bf4166321837b44370b6c9d5b02c0b0a57ecdb657b245c850ddfb"
+      "sha256": "d432ebc13c09425d2996cdee8e1bf6fb33d1c6b7e23bd7699284b96d138ce9f5"
     },
     "skills/mira-generate/references/media-ops.md": {
       "with": "chatgpt/overrides/skills/mira-generate/references/media-ops.md",
-      "sha256": "8f059672c04569a82d9ae97a7e6550207b5ff579a52283c3dce579e44ed28387"
+      "sha256": "9a27e562bae96247b929b04470b71c185be806a1567188ad878fe37bb38e167d"
     },
     "skills/mira-audio/SKILL.md": {
       "with": "chatgpt/overrides/skills/mira-audio/SKILL.md",
@@ -296,7 +296,7 @@
     },
     {
       "file": "skills/mira-video-prompting/SKILL.md",
-      "find": "`omni`; to restyle, add, remove or replace something in a whole clip of 2-45 s with its length and ratio kept, `edit_video` (HappyWan, mira-generate) |",
+      "find": "`omni`; to restyle, add, remove or replace something in a whole clip of 2-45 s with its length and ratio kept, `edit_video` (HappyWan; Muse Video 2 for 4-30 s in 720p; mira-generate) |",
       "replace": "`omni` |"
     }
   ],

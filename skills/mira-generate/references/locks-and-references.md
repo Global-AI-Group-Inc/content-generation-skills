@@ -105,7 +105,7 @@ video never do the same job.
 
 `imageRole` on `generate_video` says what a SINGLE photo is for: `reference` - it shows the hero, the
 place or the product and the model builds its own first frame (`seedance-2-5`, `seedance`, `veo*`,
-`minimax`, `wan*`, `happywan*`, `omni`, `kling`); `start_frame` - the photo is the literal opening
+`minimax`, `wan*`, `happywan*`, `omni`, `kling`, `muse-video-2`); `start_frame` - the photo is the literal opening
 frame the clip grows out of; `auto` (default) - a reference on every model that has the mode, a
 start frame on `runway`,
 `happyhorse`, `grok`. So when the user wants THIS photo animated (a product shot coming alive, a
@@ -123,7 +123,7 @@ mood - never the motion or the camera. When the character is the user's AI Blogg
 
 `referenceAudioUrls` on `generate_video` takes tracks (mp3/wav) the model borrows a voice, timbre
 or rhythm from. `seedance-2-5` takes up to ten, `happywan`/`happywan-prime` up to ten of 2-45 s with
-45 s in all, and `wan3`/`wan3-prime` up to five; `list_models`
+45 s in all, and `wan3`/`wan3-prime` and `muse-video-2` up to five; `list_models`
 reports `max_audios` per model, and everything else refuses. The provider needs at least
 one photo or clip attached alongside - audio on its own is refused
 (`audio_requires_visual_reference`). Bind each in the prompt as `@Audio1` (`Audio 1` on HappyWan,
@@ -136,8 +136,8 @@ clips are bound: an unbound track is ignored.
 the models that accept references beside a continuation. `seedance-2-5` takes photos, clips and
 audio; `happywan` takes up to fifty photos, nine clips and ten tracks; `omni` takes PHOTOS beside
 its continuation (a photo attached to an extend turn really is used - a car photo put the car in
-the continuation) but no clips; Veo continues from the footage
-alone and refuses references rather than dropping them silently.
+the continuation) but no clips; Veo and `muse-video-2` continue from the footage
+alone and refuse references rather than dropping them silently.
 
 The numbering shifts by one: the source clip itself is `@Video1`, so your clips start at
 `@Video2`, and one fewer fits than on a fresh render. Their seconds count towards the provider's

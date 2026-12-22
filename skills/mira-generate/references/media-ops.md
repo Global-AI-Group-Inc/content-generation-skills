@@ -121,8 +121,10 @@ it becomes. The result has the source's length and aspect ratio; neither can be 
 the source is `Video 1`; `referenceImageUrls` (up to 50), `referenceVideoUrls` (up to 9 more clips)
 and `referenceAudioUrls` (up to 10) bring the new look, the new object or the new voice, cited as
 `Image 1`, `Video 2`, `Audio 1` - every type numbered on its own. `engine` is `happywan`
-(default) or `happywan-prime` (faster, about 1.4x the price); `resolution` `480p`, `720p` (default)
-or `1080p`; `generateAudio` false drops the sound. The price counts the source seconds AND the
+(default), `happywan-prime` (faster, about 1.4x the price) or `muse-video-2`; `resolution` `480p`, `720p` (default)
+or `1080p`; `generateAudio` false drops the sound. `muse-video-2` (Meta) has its own limits: a source of 4-30 s,
+720p only, sound always on, up to 20 photos, 4 more clips (all clips together with the source up to 30 s, and
+their seconds are paid too) and 5 tracks; take it when faces and performances matter most. The price counts the source seconds AND the
 output seconds at the tier's rate, so a 45 s clip pays for 90; quote it first. References must be
 the user's own files (uploads or Mira generations). One marked area in an otherwise good take is
 Draw to Edit's job; a change of light, weather or time of day alone, up to 15 s, is `modify_video`.

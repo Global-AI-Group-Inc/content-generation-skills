@@ -22,6 +22,7 @@ table it points at.
 | `wan3-prime` | Wan 3.0 Prime | 2-30s, any whole second | 1080p by default; 480p with quality=ld; 720p with quality=sd | up to 10 native | yes | 8000 |
 | `happywan` | HappyWan | 2-45s, any whole second, or auto (the model picks the length) | 720p by default; 480p with quality=ld; 1080p with quality=hd | up to 50 native | yes | 10000 |
 | `happywan-prime` | HappyWan Prime | 2-45s, any whole second, or auto (the model picks the length) | 720p by default; 480p with quality=ld; 1080p with quality=hd | up to 50 native | yes | 10000 |
+| `muse-video-2` | Meta Muse Video 2 | 4-30s, any whole second | 720p | up to 20 native | yes | 6000 |
 
 ## What each model is for
 
@@ -40,6 +41,7 @@ table it points at.
 - **`wan3-prime`** — the accelerated Wan 3.0: the same long take (30 seconds in ONE generation, one look and one cast), the same shot-numbered storyboard, native audio and 10 photo refs, rendered several times faster; ~1.4x the price of wan3; 2-30s; 1080p
 - **`happywan`** — Alibaba Wan 4.0: the longest take in the line-up - 2-45s in ONE generation (or auto length), one look and one cast, shot-numbered storyboard; 720p by default with 480p and 1080p tiers; native audio, switchable; the heaviest referencing - up to 50 photo refs, 10 reference clips and 10 audio refs (a voice or a score to follow); first and last frames; extends forward, backward or at both ends; reach for it past 30s or when a whole cast or product set must appear in one clip
 - **`happywan-prime`** — the faster HappyWan: the same Wan 4.0 long take (2-45s or auto length, 50 photo / 10 clip / 10 audio refs, first and last frames, extend in any direction, switchable native audio), rendered faster at ~1.4x the price of happywan; 720p by default with 480p and 1080p tiers
+- **`muse-video-2`** — Meta Muse Video 2: one continuous take of 4-30s at 720p with native sound always on - quoted dialogue with lip sync, effects and music; believable people and emotional performances, phone-shot and handheld looks; 9:16 / 16:9 / 1:1 / 4:3 / 3:4 / 21:9; an opening frame, or up to 20 photo refs and 5 audio refs (a voice or a score) as @Image1 / @Audio1; extends forward; edits clips via AI Edit; NO end frame, no reference clips and no 1080p
 
 Withdrawn from the lineup (still in the registry for old jobs and pricing): `capricornus-1`, `veo`, `veo-lite`, `veo-quality`, `seedance`, `wan`, `grok`. Do not pick them.
 
